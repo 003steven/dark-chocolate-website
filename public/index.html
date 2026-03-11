@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR · 丛林秘宝 | 高端黑巧克力</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a2e1a 0%, #1a472a 50%, #0d1b1e 100%);
+            color: #f0e6d6;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 丛林背景层 */
+        .jungle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(16, 108, 60, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(27, 67, 50, 0.3) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 30 Q 20 5, 30 30 T 50 30 T 70 30 T 90 30' stroke='%231a472a' fill='none' stroke-width='2' opacity='0.2'/%3E%3Cpath d='M10 60 Q 20 35, 30 60 T 50 60 T 70 60 T 90 60' stroke='%231a472a' fill='none' stroke-width='2' opacity='0.2'/%3E%3Cpath d='M10 90 Q 20 65, 30 90 T 50 90 T 70 90 T 90 90' stroke='%231a472a' fill='none' stroke-width='2' opacity='0.2'/%3E%3C/svg%3E");
+            animation: sway 20s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(-5px) rotate(0.2deg); }
+        }
+
+        /* 叶子装饰 */
+        .leaf {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.7;
+            filter: blur(1px);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .leaf:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 150px;
+            height: 200px;
+            background: linear-gradient(135deg, #0f5132 0%, #2b9348 100%);
+            border-radius: 50% 0 50% 0;
+            animation-delay: 0s;
+            transform: rotate(15deg);
+        }
+
+        .leaf:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            width: 180px;
+            height: 250px;
+            background: linear-gradient(135deg, #1a472a 0%, #55a630 100%);
+            border-radius: 60% 10% 60% 10%;
+            animation-delay: 2s;
+            transform: rotate(-20deg);
+        }
+
+        .leaf:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            width: 200px;
+            height: 180px;
+            background: linear-gradient(135deg, #081c15 0%, #2d6a4f 100%);
+            border-radius: 40% 60% 30% 70%;
+            animation-delay: 4s;
+        }
+
+        .leaf:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
+            width: 160px;
+            height: 220px;
+            background: linear-gradient(135deg, #1b4332 0%, #40916c 100%);
+            border-radius: 70% 30% 60% 40%;
+            animation-delay: 6s;
+            transform: rotate(30deg);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(var(--rotate, 0deg)); }
+            50% { transform: translateY(-20px) rotate(calc(var(--rotate, 0deg) + 5deg)); }
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部 */
+        header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .tagline {
+            font-family: 'Playfair Display', italic;
+            font-size: 1.5rem;
+            color: #b7e4c7;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* 英雄区 */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 150px;
+            position: relative;
+        }
+
+        .chocolate-display {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 巧克力棒 */
+        .chocolate-bar {
+            width: 280px;
+            height: 140px;
+            background: linear-gradient(145deg, #2c1810 0%, #1a0f0a 50%, #0d0705 100%);
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 2px 10px rgba(255, 255, 255, 0.1),
+                0 0 80px rgba(212, 175, 55, 0.2);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 2px 10px rgba(255, 255, 255, 0.1), 0 0 80px rgba(212, 175, 55, 0.2); }
+            to { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 2px 10px rgba(255, 255, 255, 0.1), 0 0 120px rgba(212, 175, 55, 0.4); }
+        }
+
+        .chocolate-bar::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: repeating-linear-gradient(
+                to right,
+                transparent 0px,
+                transparent 62px,
+                rgba(255, 255, 255, 0.05) 62px,
+                rgba(255, 255, 255, 0.05) 65px
+            );
+            border-radius: 8px;
+        }
+
+        .chocolate-bar::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 58px,
+                rgba(255, 255, 255, 0.05) 58px,
+                rgba(255, 255, 255, 0.05) 61px
+            );
+            border-radius: 8px;
+        }
+
+        .gold-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 3px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* 丛林动物装饰 */
+        .animal {
+            position: absolute;
+            opacity: 0.8;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .parrot {
+            top: 80px;
+            left: 50px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e63946 0%, #ffb703 50%, #3a86ff 100%);
+            border-radius: 50% 80% 30% 80%;
+            animation: peek 4s ease-in-out infinite;
+        }
+
+        .parrot::before {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            width: 15px;
+            height: 20px;
+            background: #fb5607;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        .jaguar {
+            bottom: 60px;
+            right: 40px;
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(135deg, #2b2d42 0%, #000000 100%);
+            border-radius: 40% 60% 40% 60%;
+            position: relative;
+            animation: peek 5s ease-in-out infinite 1s;
+        }
+
+        .jaguar::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #ffbe0b 2px, transparent 2px);
+            background-size: 15px 15px;
+            opacity: 0.3;
+        }
+
+        @keyframes peek {
+            0%, 100% { transform: translateX(0); opacity: 0.6; }
+            50% { transform: translateX(-10px); opacity: 0.9; }
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(45deg, #9b5de5 0%, #f15bb5 50%, #fee440 100%);
+            border-radius: 50% 0 50% 0;
+            animation: flutter 3s ease-in-out infinite;
+        }
+
+        .butterfly:nth-child(3) { top: 120px; right: 80px; animation-delay: 0s; }
+        .butterfly:nth-child(4) { top: 200px; left: 100px; animation-delay: 1s; }
+        .butterfly:nth-child(5) { bottom: 100px; right: 120px; animation-delay: 2s; }
+
+        @keyframes flutter {
+            0%, 100% { transform: rotate(0deg) translateY(0); opacity: 0.8; }
+            25% { transform: rotate(10deg) translateY(-10px); opacity: 1; }
+            50% { transform: rotate(0deg) translateY(-5px); opacity: 0.9; }
+            75% { transform: rotate(-10deg) translateY(-15px); opacity: 1; }
+        }
+
+        /* 文字内容 */
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: #d4af37;
+            text-shadow: 0 2px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #d8f3dc;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        /* 故事部分 */
+        .story-section {
+            background: rgba(13, 27, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 80px;
+            margin-bottom: 100px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .story-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #d4af37;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .story-card {
+            padding: 40px;
+            background: rgba(26, 71, 42, 0.3);
+            border-radius: 16px;
+            border-left: 4px solid #d4af37;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #b7e4c7;
+        }
+
+        .story-card p {
+            color: #d8f3dc;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* 特性部分 */
+        .features-section {
+            margin-bottom: 100px;
+        }
+
+        .features-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            color: #d4af37;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(26, 71, 42, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 228, 199, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(26, 71, 42, 0.5);
+            border-color: #d4af37;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #b7e4c7;
+        }
+
+        .feature-card p {
+            color: #95d5b2;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .footer-text {
+            color: #74c69d;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-section {
+                padding: 40px 20px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .chocolate-bar {
+                width: 240px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="jungle-bg"></div>
+    
+    <!-- 装饰叶子 -->
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">NOIR</div>
+            <div class="tagline">来自亚马逊丛林的黑巧克力秘宝</div>
+        </header>
+
+        <section class="hero">
+            <div class="chocolate-display">
+                <div class="animal parrot"></div>
+                <div class="animal jaguar"></div>
+                <div class="butterfly"></div>
+                <div class="butterfly"></div>
+                <div class="butterfly"></div>
+                <div class="chocolate-bar">
+                    <div class="gold-logo">N</div>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <h1>丛林深处的<br><span class="highlight">可可宝藏</span></h1>
+                <p>每一块NOIR黑巧克力，都诞生于亚马逊原始丛林的深处。我们遵循亨利·卢梭画笔下的奇幻世界，将最纯净的可可豆与素朴艺术的灵魂融为一体。</p>
+                <p>热带大雨冲刷过的肥沃土壤，古老树木遮蔽下的柔和日光，雨林精灵的秘密守护，造就了这无与伦比的醇厚口感。</p>
+                <p>85%可可含量，<span class="highlight">无添加，无蔗糖</span>，只有丛林最原始的馈赠。</p>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <h2>包装故事 · 卢梭的丛林</h2>
+            <div class="story-grid">
+                <div class="story-card">
+                    <h3>灵感起源</h3>
+                    <p>我们从亨利·卢梭的经典丛林画作中汲取灵感，将素朴艺术的纯真与热带丛林的神秘完美结合。没有刻意的雕琢，只有最原始的生命力在画布上流淌。</p>
+                    <p>巨大的热带叶片层层叠叠，色彩浓郁而梦幻，隐藏在枝叶间的神秘动物静静守护着这份来自丛林的礼物。</p>
+                </div>
+                <div class="story-card">
+                    <h3>手工绘制</h3>
+                    <p>每一款包装都由艺术家纯手工绘制，采用植物提取的天然染料，历经12道工序精心制作。笔触天真而充满力量，如同卢梭笔下的奇幻世界在现实中重现。</p>
+                    <p>打开包装的瞬间，仿佛踏入了那片神秘的热带丛林，空气中都弥漫着可可的醇厚与植物的清香。</p>
+                </div>
+                <div class="story-card">
+                    <h3>可持续理念</h3>
+                    <p>包装采用100%可降解的环保纸张，大豆油墨印刷，完全符合雨林保护标准。每购买一盒巧克力，我们都会为亚马逊雨林保护计划捐赠10%的收益。</p>
+                    <p>品味美味的同时，也为保护这片神秘丛林贡献一份力量。</p>
+                </div>
+                <div class="story-card">
+                    <h3>限量收藏</h3>
+                    <p>每个季度我们都会发布限量艺术联名款包装，由全球知名素朴艺术家重新演绎丛林主题。包装本身就是一件值得收藏的艺术品，巧克力吃完后可作为装饰画框永久保存。</p>
+                    <p>每一款都有独立编号，极具收藏价值。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2>产品特性</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>有机种植</h3>
+                    <p>可可豆全部来自秘鲁亚马逊雨林的有机种植园，无农药，无化肥，遵循自然生长规律。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👐</div>
+                    <h3>手工制作</h3>
+                    <p>从可可豆的筛选到成品包装，全部由经验丰富的巧克力匠人手工完成，每一块都独一无二。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍫</div>
+                    <h3>单一产地</h3>
+                    <p>100%单一产地可可豆，保持最纯粹的风味，浓郁醇厚，带有独特的丛林果香与木质回甘。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>艺术包装</h3>
+                    <p>素朴艺术风格手绘包装，每一款都是限量艺术品，可收藏，可装饰，充满纪念意义。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">NOIR</div>
+            <div class="footer-text">© 2026 NOIR · 丛林秘宝黑巧克力 · 来自亚马逊的馈赠</div>
+        </footer>
+    </div>
+
+    <script>
+        // 鼠标跟随效果 - 光点
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            glow.style.position = 'fixed';
+            glow.style.width = '100px';
+            glow.style.height = '100px';
+            glow.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%)';
+            glow.style.borderRadius = '50%';
+            glow.style.pointerEvents = 'none';
+            glow.style.zIndex = '-1';
+            glow.style.left = e.clientX - 50 + 'px';
+            glow.style.top = e.clientY - 50 + 'px';
+            document.body.appendChild(glow);
+            
+            setTimeout(() => {
+                glow.style.transition = 'opacity 1s ease';
+                glow.style.opacity = '0';
+                setTimeout(() => glow.remove(), 1000);
+            }, 100);
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
